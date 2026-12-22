@@ -73,6 +73,22 @@ class MemberService {
     }
   }
 
+  /**
+   * Asks the server who is logged in.
+   * The accessToken cookie is httpOnly, so JavaScript cannot read it:
+   * the server is the only one who knows if the session is still valid.
+   */
+  public async getMemberDetail(): Promise<Member> {
+    try {
+      const url = this.path + "/member/detail";
+      const result = await axios.get(url, { withCredentials: true });
+      return result.data;
+    } catch (err) {
+      console.log("Error, getMemberDetail:", err);
+      throw err;
+    }
+  }
+
   public async logout(): Promise<void> {
     try {
       const url = this.path + "/member/logout";
