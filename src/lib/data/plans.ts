@@ -17,7 +17,7 @@ export const plans = [
 	},
 	{
 		title: 'New Project Lunch',
-		desc: 'New Restaurant is opening in Florida',
+		desc: 'New Dambog store is opening soon',
 		author: 'Morgan News',
 		date: '5 days ago',
 		location: 'USA, Florida',

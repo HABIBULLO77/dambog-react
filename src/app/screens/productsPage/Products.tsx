@@ -15,11 +15,18 @@ import { setProducts } from "./slice";
 import { Product, ProductInquiry } from "../../../lib/types/product";
 import { retrieveProducts } from "./selector";
 import ProductService from "../../services/ProductService";
-import { ProductCollection } from "../../../lib/enums/product.enum";
+import { ProductType } from "../../../lib/enums/product.enum";
 import { serverApi } from "../../../lib/config";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
+
+const TYPE_FILTERS: { label: string; type?: ProductType }[] = [
+  { label: "All", type: undefined },
+  { label: "Men", type: ProductType.MEN },
+  { label: "Women", type: ProductType.WOMEN },
+  { label: "Unisex", type: ProductType.UNISEX },
+];
 
 /** Redux Slice & Selector */
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -42,7 +49,6 @@ export default function Products(props: ProductsProps) {
     page: 1, //backendga
     limit: 8,
     order: "createdAt",
-    productCollection: ProductCollection.DISH,
     search: "",
   });
 
@@ -66,9 +72,10 @@ export default function Products(props: ProductsProps) {
 
   /* Handlers */
 
-  const searchCollectionHandler = (collection: ProductCollection) => {
+  // undefined = show all product types
+  const searchTypeHandler = (type?: ProductType) => {
     productSearch.page = 1;
-    productSearch.productCollection = collection;
+    productSearch.productType = type;
     setProductSearch({ ...productSearch });
   };
 
@@ -89,7 +96,7 @@ export default function Products(props: ProductsProps) {
     setProductSearch({ ...productSearch });
   };
 
-  const chooseDishHandler = (id: string) => {
+  const chooseProductHandler = (id: string) => {
     history.push(`/products/${id}`);
   };
 
@@ -99,7 +106,7 @@ export default function Products(props: ProductsProps) {
         <Stack flexDirection={"column"} alignItems={"center"}>
           <Stack className={"avatar-big-box"}>
             <Stack className={"top-text"}>
-              <p>Burak Restaurant</p>
+              <p>Dambog Shoes</p>
               <Stack className={"single-search-big-box"}>
                 <input
                   type={"search"}
@@ -128,8 +135,8 @@ export default function Products(props: ProductsProps) {
             </Stack>
           </Stack>
 
-          <Stack className={"dishes-filter-section"}>
-            <Stack className={"dishes-filter-box"}>
+          <Stack className={"products-filter-section"}>
+            <Stack className={"products-filter-box"}>
               <Button
                 variant={"contained"}
                 color={
@@ -170,72 +177,20 @@ export default function Products(props: ProductsProps) {
           <Stack className={"list-category-section"}>
             <Stack className={"product-category"}>
               <div className={"category-main"}>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection === ProductCollection.OTHER
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.OTHER)
-                  }
-                >
-                  Other
-                </Button>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection ===
-                    ProductCollection.DESSERT
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.DESSERT)
-                  }
-                >
-                  Dessert
-                </Button>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection === ProductCollection.DRINK
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.DRINK)
-                  }
-                >
-                  Drink
-                </Button>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection === ProductCollection.SALAD
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.SALAD)
-                  }
-                >
-                  Salad
-                </Button>
-                <Button
-                  variant={"contained"}
-                  color={
-                    productSearch.productCollection === ProductCollection.DISH
-                      ? "primary"
-                      : "secondary"
-                  }
-                  onClick={() =>
-                    searchCollectionHandler(ProductCollection.DISH)
-                  }
-                >
-                  Dish
-                </Button>
+                {TYPE_FILTERS.map((filter) => (
+                  <Button
+                    key={filter.label}
+                    variant={"contained"}
+                    color={
+                      productSearch.productType === filter.type
+                        ? "primary"
+                        : "secondary"
+                    }
+                    onClick={() => searchTypeHandler(filter.type)}
+                  >
+                    {filter.label}
+                  </Button>
+                ))}
               </div>
             </Stack>
 
@@ -243,21 +198,18 @@ export default function Products(props: ProductsProps) {
               {products.length !== 0 ? (
                 products.map((product: Product) => {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  const sizeVolume =
-                    product.productCollection === ProductCollection.DRINK
-                      ? product.productVolume + " litre"
-                      : product.productSize + " size";
+                  const sizeLabel = `Size ${product.productSize}`;
                   return (
                     <Stack
                       key={product._id}
                       className={"product-card"}
-                      onClick={() => chooseDishHandler(product._id)}
+                      onClick={() => chooseProductHandler(product._id)}
                     >
                       <Stack
                         className={"product-img"}
                         sx={{ backgroundImage: `url(${imagePath})` }}
                       >
-                        <div className={"product-sale"}>{sizeVolume}</div>
+                        <div className={"product-sale"}>{sizeLabel}</div>
                         <Button
                           className={"shop-btn"}
                           onClick={(e) => {

@@ -9,7 +9,7 @@ export default function Statistics() {
         <Stack className={"info"}>
           <Stack className={"static-box"}>
             <Box className={"static-num"}>12</Box>
-            <Box className={"static-text"}>Restaurants</Box>
+            <Box className={"static-text"}>Brands</Box>
           </Stack>
           <Divider height="64" width="2" bg="#3EC08D" />
           <Stack className={"static-box"}>
@@ -19,7 +19,7 @@ export default function Statistics() {
           <Divider height="64" width="2" bg="#3EC08D" />
           <Stack className={"static-box"}>
             <Box className={"static-num"}>50+</Box>
-            <Box className={"static-text"}>Menu</Box>
+            <Box className={"static-text"}>Products</Box>
           </Stack>
           <Divider height="64" width="2" bg="#3EC08D" />
           <Stack className={"static-box"}>

@@ -20,12 +20,12 @@ export default function Footer() {
         <Stack flexDirection={"row"} sx={{ mt: "94px" }}>
           <Stack flexDirection={"column"} style={{ width: "340px" }}>
             <Box>
-              <img width={"100px"} src={"/icons/burak.svg"} />
+              <img width={"100px"} src={"/icons/dambog.svg"} alt="Dambog" />
             </Box>
             <Box className={"foot-desc-txt"}>
-              Focusing on the gourmet Turkish breakfast as well as the youth
-              society, CZN Burak Gurme aims to bring Turkish cuisine back. CZN
-              Burak Gurme creates an illusion with its cuisine.
+              Dambog is an online shoe store for men and women. Find sneakers,
+              running shoes and everyday styles in sizes 220 to 290, with
+              simple ordering and fast delivery.
             </Box>
             <Box className="sns-context">
               <img src={"/icons/facebook.svg"} />
