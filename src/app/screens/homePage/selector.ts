@@ -2,14 +2,14 @@ import { createSelector } from "@reduxjs/toolkit";
 import { AppRootState, HomePageState } from "../../../lib/types/screen";
 
 const selectHomePage = (state: AppRootState) => state.homePage;
-export const retrievePopularDishes = createSelector(
+export const retrievePopularProducts = createSelector(
   selectHomePage,
-  (homePage: HomePageState) => homePage.popularDishes
+  (homePage: HomePageState) => homePage.popularProducts
 );
 
-export const retrieveNewDishes = createSelector(
+export const retrieveNewProducts = createSelector(
   selectHomePage,
-  (homePage: HomePageState) => homePage.newDishes
+  (homePage: HomePageState) => homePage.newProducts
 );
 
 export const retrieveTopUsers = createSelector(

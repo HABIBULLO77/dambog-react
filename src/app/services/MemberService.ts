@@ -26,15 +26,14 @@ class MemberService {
     }
   }
 
-  public async getRestaurant(): Promise<Member> {
+  public async getShop(): Promise<Member> {
     try {
-      const url = this.path + "/member/restaurant";
+      const url = this.path + "/member/shop";
       const result = await axios.get(url);
 
-      const restaurant = result.data;
-      return restaurant;
+      return result.data;
     } catch (err) {
-      console.log("Erros, getRestaurant:", err);
+      console.log("Error, getShop:", err);
       throw err;
     }
   }

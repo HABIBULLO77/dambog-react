@@ -107,7 +107,7 @@
   align-items: center;
 }
 
-.products-page .products .restaurant-avatars-wrapper {
+.products-page .products .shop-avatars-wrapper {
   width: 90%;
   height: 147px;
   display: flex;
@@ -117,7 +117,7 @@
   overflow: hidden;
 }
 
-.products-page .products .restaurant-avatars-wrapper .restaurant-avatars {
+.products-page .products .shop-avatars-wrapper .shop-avatars {
   width: 108px;
   height: 100%;
   display: flex;
@@ -126,13 +126,13 @@
   justify-content: center;
 }
 
-.products-page .products .restaurant-avatars img {
+.products-page .products .shop-avatars img {
   width: 108px;
   height: 108px;
   border-radius: 50%;
 }
 
-.products-page .products .restaurant-avatars span {
+.products-page .products .shop-avatars span {
   margin-top: 14px;
   font-family: "Solway";
   font-style: normal;
@@ -521,7 +521,7 @@
   justify-content: space-between;
 }
 
-.products-page .products .dishes-filter-section {
+.products-page .products .products-filter-section {
   margin-top: 65px;
   width: 90%;
   display: flex;
@@ -529,14 +529,14 @@
   justify-content: flex-end;
 }
 
-.products-page .products .dishes-filter-box {
+.products-page .products .products-filter-box {
   height: auto;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
 }
 
-.products-page .products .dishes-filter-box .order {
+.products-page .products .products-filter-box .order {
   margin-right: 20px;
 }
 
@@ -649,7 +649,7 @@
   color: #000000;
 }
 
-.products-page .chosen-product .info-box .resto-name {
+.products-page .chosen-product .info-box .shop-name {
   margin-top: 16px;
   font-family: "Poppins";
   font-style: normal;

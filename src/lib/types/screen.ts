@@ -11,14 +11,14 @@ export interface AppRootState {
 
 /* HomePage */
 export interface HomePageState {
-  popularDishes: Product[];
-  newDishes: Product[];
+  popularProducts: Product[];
+  newProducts: Product[];
   topUsers: Member[];
 }
 
 /* Products Page */
 export interface ProductsPageState {
-  restaurant: Member | null;
+  shop: Member | null;
   chosenProduct: Product | null;
   products: Product[];
 }
