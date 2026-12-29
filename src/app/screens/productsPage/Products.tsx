@@ -17,7 +17,6 @@ import { retrieveProducts } from "./selector";
 import ProductService from "../../services/ProductService";
 import { ProductType } from "../../../lib/enums/product.enum";
 import { serverApi } from "../../../lib/config";
-import { OrderStatus } from "../../../lib/enums/order.enum";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
 
@@ -61,12 +60,14 @@ export default function Products(props: ProductsProps) {
       .getProducts(productSearch)
       .then((data) => setProducts(data))
       .catch((err) => console.log(err));
+    // setProducts is recreated on every render, so only productSearch is a dependency
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productSearch]);
 
   useEffect(() => {
     if (searchText === "") {
-      productSearch.search = "";
-      setProductSearch({ ...productSearch }); //reference => spread operator
+      // functional update: uses the latest state without adding it as a dependency
+      setProductSearch((prev) => ({ ...prev, search: "" }));
     }
   }, [searchText]);
 
@@ -224,6 +225,7 @@ export default function Products(props: ProductsProps) {
                           }}
                         >
                           <img
+                            alt="Shopping cart"
                             src={"/icons/shopping-cart.svg"}
                             style={{ display: "flex" }}
                           />
@@ -289,16 +291,16 @@ export default function Products(props: ProductsProps) {
           <Box className={"category-title"}>Our Family Brands</Box>
           <Stack className={"brand-list"}>
             <Box className={"review-box"}>
-              <img src={"/img/gurme.webp"} />
+              <img alt="Partner brand" src={"/img/gurme.webp"} />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/sweets.webp"} />
+              <img alt="Partner brand" src={"/img/sweets.webp"} />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/seafood.webp"} />
+              <img alt="Partner brand" src={"/img/seafood.webp"} />
             </Box>
             <Box className={"review-box"}>
-              <img src={"/img/doner.webp"} />
+              <img alt="Partner brand" src={"/img/doner.webp"} />
             </Box>
           </Stack>
         </Container>
@@ -309,6 +311,7 @@ export default function Products(props: ProductsProps) {
           <Stack className={"address-area"}>
             <Box className={"title"}>Our address</Box>
             <iframe
+              title="Dambog store location"
               style={{ marginTop: "60px" }}
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.363734762081!2d69.2267250514616!3d41.322703307863044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b9a0a33281d%3A0x9c5015eab678e435!2z0KDQsNC50YXQvtC9!5e0!3m2!1sko!2skr!4v1655461169573!5m2!1sko!2skr"
               width="1320"

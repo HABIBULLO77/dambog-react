@@ -24,14 +24,14 @@ export default function Footer() {
             </Box>
             <Box className={"foot-desc-txt"}>
               Dambog is an online shoe store for men and women. Find sneakers,
-              running shoes and everyday styles in sizes 220 to 290, with
-              simple ordering and fast delivery.
+              running shoes and everyday styles in sizes 220 to 290, with simple
+              ordering and fast delivery.
             </Box>
             <Box className="sns-context">
-              <img src={"/icons/facebook.svg"} />
-              <img src={"/icons/twitter.svg"} />
-              <img src={"/icons/instagram.svg"} />
-              <img src={"/icons/youtube.svg"} />
+              <img alt="Facebook" src={"/icons/facebook.svg"} />
+              <img alt="Twitter" src={"/icons/twitter.svg"} />
+              <img alt="Instagram" src={"/icons/instagram.svg"} />
+              <img alt="YouTube" src={"/icons/youtube.svg"} />
             </Box>
           </Stack>
           <Stack sx={{ ml: "288px" }} flexDirection={"row"}>

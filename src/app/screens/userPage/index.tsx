@@ -37,6 +37,7 @@ export default function UserPage() {
               >
                 <div className={"order-user-img"}>
                   <img
+                    alt="My profile"
                     src={
                       authMember?.memberImage
                         ? `${serverApi}/${authMember.memberImage}`
@@ -46,6 +47,11 @@ export default function UserPage() {
                   />
                   <div className={"order-user-icon-box"}>
                     <img
+                      alt={
+                        authMember?.memberType === MemberType.SHOP
+                          ? "Shop account"
+                          : "User account"
+                      }
                       src={
                         authMember?.memberType === MemberType.SHOP
                           ? "/icons/shop.svg"
