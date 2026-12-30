@@ -32,7 +32,7 @@ export default function OrdersPage() {
   const { orderBuilder, authMember } = useGlobals();
   const history = useHistory();
   const [value, setValue] = useState("1");
-  const [orderInquiry, setOrderInquiry] = useState<OrderInquiry>({
+  const [orderInquiry] = useState<OrderInquiry>({
     page: 1,
     limit: 5,
     orderStatus: OrderStatus.PAUSE,
@@ -55,6 +55,8 @@ export default function OrdersPage() {
       .getMyOrders({ ...orderInquiry, orderStatus: OrderStatus.FINISH })
       .then((data) => setFinishedOrders(data))
       .catch((err) => console.log(err));
+    // the dispatch helpers are recreated on every render, so they are left out
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [orderInquiry, orderBuilder]);
 
   /* Handlers */
@@ -95,6 +97,7 @@ export default function OrdersPage() {
             <Box className={"member-box"}>
               <div className={"order-user-img"}>
                 <img
+                  alt="My profile"
                   src={
                     authMember?.memberImage
                       ? `${serverApi}/${authMember.memberImage}`
@@ -104,6 +107,11 @@ export default function OrdersPage() {
                 />
                 <div className={"order-user-icon-box"}>
                   <img
+                    alt={
+                      authMember?.memberType === MemberType.SHOP
+                        ? "Shop account"
+                        : "User account"
+                    }
                     src={
                       authMember?.memberType === MemberType.SHOP
                         ? "/icons/shop.svg"
@@ -168,10 +176,10 @@ export default function OrdersPage() {
               className={"card-input"}
             />
             <div className={"cards-box"}>
-              <img src={"/icons/western-card.svg"} />
-              <img src={"/icons/master-card.svg"} />
-              <img src={"/icons/paypal-card.svg"} />
-              <img src={"/icons/visa-card.svg"} />
+              <img alt="Western Union" src={"/icons/western-card.svg"} />
+              <img alt="Mastercard" src={"/icons/master-card.svg"} />
+              <img alt="PayPal" src={"/icons/paypal-card.svg"} />
+              <img alt="Visa" src={"/icons/visa-card.svg"} />
             </div>
           </Box>
         </Stack>

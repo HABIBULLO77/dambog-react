@@ -6,7 +6,7 @@ import ActiveUsers from "./ActiveUsers";
 import Events from "./Events";
 import React, { useEffect } from "react";
 import "../../../css/home.css";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { setNewProducts, setPopularProducts, setTopUsers } from "./slice";
 import { Product } from "../../../lib/types/product";
@@ -22,9 +22,8 @@ const actionDispatch = (dispatch: Dispatch) => ({
 });
 
 export default function HomePage() {
-  const { setPopularProducts, setNewProducts, setTopUsers } = actionDispatch(
-    useDispatch()
-  );
+  const { setPopularProducts, setNewProducts, setTopUsers } =
+    actionDispatch(useDispatch());
 
   useEffect(() => {
     // Backend server data request => Data
@@ -58,6 +57,8 @@ export default function HomePage() {
       .getTopUsers()
       .then((data) => setTopUsers(data))
       .catch((err) => console.log(err));
+    // run once on page load (the dispatch helpers are recreated on every render)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
     <div className={"homepage"}>

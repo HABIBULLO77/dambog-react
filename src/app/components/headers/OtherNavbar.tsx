@@ -35,7 +35,6 @@ export default function OtherNavbar(props: OtherNavbarProps) {
     onRemove,
     onDelete,
     onDeleteAll,
-    setSignupOpen,
     setLoginOpen,
     handleLogoutClick,
     anchorEl,
@@ -49,7 +48,11 @@ export default function OtherNavbar(props: OtherNavbarProps) {
         <Stack className="menu">
           <Box>
             <NavLink to="/">
-              <img className="brand-logo" src="/icons/dambog.svg" alt="Dambog" />
+              <img
+                className="brand-logo"
+                src="/icons/dambog.svg"
+                alt="Dambog"
+              />
             </NavLink>
           </Box>
           <Stack className="links">
@@ -100,13 +103,13 @@ export default function OtherNavbar(props: OtherNavbarProps) {
               </Box>
             ) : (
               <img
+                alt="My profile"
                 className="user-avatar"
                 src={
                   authMember?.memberImage
                     ? `${serverApi}/${authMember?.memberImage}`
                     : "/icons/default-user.svg"
                 }
-                aria-haspopup={"true"}
                 onClick={handleLogoutClick}
               />
             )}

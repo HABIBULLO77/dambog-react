@@ -9,7 +9,7 @@ import {
 } from "@mui/material";
 import { NavLink } from "react-router-dom";
 import Basket from "./Basket";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { CartItem } from "../../../lib/types/search";
 import { useGlobals } from "../../hooks/useGlobals";
 import { serverApi } from "../../../lib/config";
@@ -45,18 +45,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
   } = props;
 
   const { authMember } = useGlobals();
-  const [count, setCount] = useState<number>(0);
-  const [value, setValue] = useState<boolean>(true);
-
-  useEffect(() => {
-    setCount(count + 1);
-  }, [value]);
-
-  /* HANDLERS */
-  const buttonHandler = () => {
-    setValue(!value);
-  };
-
   return (
     <div className="home-navbar">
       <Container className="navbar-container">
@@ -145,7 +133,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
                     ? `${serverApi}/${authMember?.memberImage}`
                     : "/icons/default-user.svg"
                 }
-                aria-haspopup="true"
                 onClick={handleLogoutClick}
                 alt="User Avatar"
               />

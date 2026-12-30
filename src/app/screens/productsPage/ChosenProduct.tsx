@@ -15,11 +15,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { createSelector, Dispatch } from "@reduxjs/toolkit";
 import { setChosenProduct, setShop } from "./slice";
 import { Product } from "../../../lib/types/product";
-import {
-  retrieveChosenProduct,
-  retrieveProducts,
-  retrieveShop,
-} from "./selector";
+import { retrieveChosenProduct, retrieveShop } from "./selector";
 import { Member } from "../../../lib/types/member";
 import { useParams } from "react-router-dom";
 import ProductService from "../../services/ProductService";
@@ -33,17 +29,14 @@ const actionDispatch = (dispatch: Dispatch) => ({
   setChosenProduct: (data: Product) => dispatch(setChosenProduct(data)),
 });
 
-const shopRetriever = createSelector(
-  retrieveShop,
-  (shop) => ({
-    shop,
-  })
-);
+const shopRetriever = createSelector(retrieveShop, (shop) => ({
+  shop,
+}));
 const chosenProductRetriever = createSelector(
   retrieveChosenProduct,
   (chosenProduct) => ({
     chosenProduct,
-  })
+  }),
 );
 
 interface ChosenProductProps {
@@ -69,7 +62,9 @@ export default function ChosenProduct(props: ChosenProductProps) {
       .getShop()
       .then((data) => setShop(data))
       .catch((err) => console.log(err));
-  }, []);
+    // reload when the URL's productId changes (the dispatch helpers are recreated on every render)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [productId]);
 
   if (!chosenProduct) return null;
   return (
@@ -88,7 +83,11 @@ export default function ChosenProduct(props: ChosenProductProps) {
               const imagePath = `${serverApi}/${ele}`;
               return (
                 <SwiperSlide key={index}>
-                  <img className="slider-image" src={imagePath} />
+                  <img
+                    alt={chosenProduct?.productName}
+                    className="slider-image"
+                    src={imagePath}
+                  />
                 </SwiperSlide>
               );
             })}
